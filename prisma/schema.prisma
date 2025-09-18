@@ -24,6 +24,8 @@ model User {
   adresses UserAddress[]
   stores Store[]
   cart Cart?
+  orders Order[]
+    reviews Review[]
 }
 
 model UserAddress {
@@ -55,6 +57,8 @@ model Store {
   user User @relation(fields: [id_user], references: [id])
   products Product[]
   categories Category[]
+  orders Order[]
+  order_histories OrderStatusHistory[]
 }
 
 model Cart {
@@ -83,6 +87,9 @@ model Product {
   variants Variant[]
   store Store @relation(fields: [store_id], references: [id])
   items CartItem[]
+   order_items OrderItems[]
+   
+    reviews Review[]
 }
 
 model Category {
@@ -107,6 +114,7 @@ model Variant {
   is_active Boolean @default(true)
   product Product @relation(fields: [product_id], references: [id])
   items CartItem[]
+  order_items OrderItems[]
 }
 
 model CartItem {
@@ -126,5 +134,70 @@ model CartItem {
 
 model Order {
   id Int @db.Int @id @default(autoincrement())
+  user_id Int 
+  store_id Int
+  order_number String @db.VarChar(255)
+  sub_total Int 
+  discount_amount Int
+  total_amount Int
+  payment_total Int
+  notes String? @db.Text
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  order_histories OrderStatusHistory[]
+  order_items OrderItems[]
+  reviews Review[]
+
+  user User @relation(fields: [user_id], references: [id])
+  store Store @relation(fields: [store_id], references: [id])
   
 }
+
+model OrderStatusHistory {
+  id Int @db.Int @id @default(autoincrement())
+  order_id Int
+  status String @db.VarChar(255)
+  notes String? @db.Text
+  created_by Int
+  created_at DateTime @default(now())
+
+  order Order @relation(fields: [order_id], references: [id])
+  store Store @relation(fields: [created_by], references: [id])
+}
+
+model OrderItems {
+  id Int @db.Int @id @default(autoincrement())
+  order_id Int 
+  product_id Int
+  variant_id Int
+  product_name String @db.VarChar(255)
+  variant_name String @db.VarChar(255)
+  quantity Int
+  unit_price Int
+  total_price Int
+  
+  
+  order Order @relation(fields: [order_id], references: [id])
+  product Product @relation(fields: [product_id], references: [id])
+  variant Variant @relation(fields: [variant_id], references: [id])
+  
+}
+
+model Review {
+  id Int @db.Int @id @default(autoincrement())
+  user_id Int 
+  order_id Int 
+  product_id Int
+  rating Decimal
+  title String @db.VarChar(255)
+  description String? @db.Text
+
+  order Order @relation(fields: [order_id], references: [id])
+  user User @relation(fields: [user_id], references: [id])
+  product Product @relation(fields: [product_id], references: [id])
+  
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+// Kurang menambah indeks di migration
