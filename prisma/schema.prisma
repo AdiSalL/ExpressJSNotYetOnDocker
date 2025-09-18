@@ -13,3 +13,118 @@ datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
 }
+
+model User { 
+  id Int @db.Int @id @default(autoincrement())
+  name String @db.VarChar(255) 
+  email String @db.VarChar(255)
+  password String  @db.VarChar(255)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  adresses UserAddress[]
+  stores Store[]
+  cart Cart?
+}
+
+model UserAddress {
+  id Int @db.Int @id @default(autoincrement())
+  id_user Int
+  label String @db.VarChar(255) 
+  recipient_name String? @db.VarChar(255) 
+  phone String @db.VarChar(255) 
+  address String @db.Text 
+  city String @db.VarChar(255)
+  postal_code String @db.VarChar(255)
+  is_primary Boolean @default(false)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  user User @relation(fields: [id_user], references: [id])
+}
+
+model Store {
+  id Int @db.Int @id @default(autoincrement())
+  id_user Int
+  name String @db.VarChar(255) 
+  email String @db.VarChar(255)
+  address String  @db.VarChar(255)
+  phone String @db.VarChar(255) 
+  description String @db.Text 
+  is_active Boolean @default(true)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  user User @relation(fields: [id_user], references: [id])
+  products Product[]
+  categories Category[]
+}
+
+model Cart {
+  id Int @db.Int @id @default(autoincrement())
+  id_user Int @unique
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  user User @relation(fields: [id_user], references: [id])
+  items CartItem[]
+
+}
+
+model Product {
+  id Int @db.Int @id @default(autoincrement())
+  store_id Int
+  name String @db.VarChar(255) 
+  description String @db.Text 
+  price Int
+  discount_percentage Int
+  stock Int
+  sku String? @db.VarChar(255)
+  weight Int
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  categories Category[]
+  variants Variant[]
+  store Store @relation(fields: [store_id], references: [id])
+  items CartItem[]
+}
+
+model Category {
+  id Int @db.Int @id @default(autoincrement())
+  store_id Int
+  name String @db.VarChar(255)
+  decription String @db.Text
+  is_active Boolean @default(true)
+  created_at DateTime @default(now())
+  products Product[]
+  store Store @relation(fields: [store_id], references: [id])
+}
+
+model Variant {
+  id Int @db.Int @id @default(autoincrement())
+  product_id Int
+  name String @db.VarChar(255)
+  value String @db.VarChar(255)
+  price_adjustment Int 
+  stock Int
+  sku String? @db.VarChar(255)
+  is_active Boolean @default(true)
+  product Product @relation(fields: [product_id], references: [id])
+  items CartItem[]
+}
+
+model CartItem {
+  id Int @db.Int @id @default(autoincrement())
+  cart_id Int
+  product_id Int
+  variant_id Int?
+  quantity Int @default(1)
+  price Int
+  reated_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  cart Cart @relation(fields: [cart_id], references: [id])
+  product Product @relation(fields: [product_id], references: [id])
+  variant Variant? @relation(fields: [variant_id], references: [id])
+}
+
+model Order {
+  id Int @db.Int @id @default(autoincrement())
+  
+}

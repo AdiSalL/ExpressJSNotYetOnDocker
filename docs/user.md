@@ -21,7 +21,9 @@ Response Body Success :
   "data": {
     "id": 1,
     "name": "Adi Salafudin",
-    "email": "adiefsal@gmail.com"
+    "email": "adiefsal@gmail.com",
+    "created_at": "date",
+    "updated_at": "null"
   }
 }
 ```
@@ -92,8 +94,10 @@ Response Body Success :
   "success": true,
   "data": {
     "id": 1,
-    "name": "Adi Salafudin Update",
-    "email": "adiefsal@gmail.com"
+    "name": "Adi Salafudin",
+    "email": "adiefsal@gmail.com",
+    "created_at": "date",
+    "updated_at": "date"
   }
 }
 ```
