@@ -30,6 +30,7 @@ Request Body:
   "subtotal": 42000000,
   "discount_amount": 500000,
   "total_amount": 41500000,
+  "payment": 41500000,
   "notes": "Mohon dikemas dengan aman"
 }
 ```
@@ -47,7 +48,7 @@ Response Body Success:
     "subtotal": 42000000,
     "discount_amount": 500000,
     "total_amount": 41500000,
-    "payment": null,
+    "payment": 41500000,
     "notes": "Mohon dikemas dengan aman",
     "created_at": "2024-01-15T10:30:00Z",
     "updated_at": "2024-01-15T10:30:00Z",
@@ -121,7 +122,7 @@ Response Body Success:
       "subtotal": 42000000,
       "discount_amount": 500000,
       "total_amount": 41500000,
-      "payment": null,
+      "payment": 41500000,
       "notes": "Mohon dikemas dengan aman",
       "items_count": 2,
       "created_at": "2024-01-15T10:30:00Z",
@@ -156,7 +157,7 @@ Response Body Success:
     "subtotal": 42000000,
     "discount_amount": 500000,
     "total_amount": 41500000,
-    "payment": null,
+    "payment": 41500000,
     "notes": "Mohon dikemas dengan aman",
     "created_at": "2024-01-15T10:30:00Z",
     "updated_at": "2024-01-15T10:30:00Z",
@@ -245,7 +246,7 @@ Response Body Success:
       "subtotal": 42000000,
       "discount_amount": 500000,
       "total_amount": 41500000,
-      "payment": null,
+      "payment": 41500000,
       "notes": "Mohon dikemas dengan aman",
       "items_count": 2,
       "created_at": "2024-01-15T10:30:00Z",
